@@ -1,18 +1,53 @@
-# 💫 About Me:
-👋 Hi there! I'm Salil Samdarshy, a React Native developer with extensive expertise in Android, iOS, and JavaScript development.<br><br>💼 Over the years, I've immersed myself in the dynamic world of mobile app development, specializing in crafting robust and user-friendly applications using React Native. My journey began with a passion for building seamless experiences that transcend platforms, and I've honed my skills to become proficient in delivering high-quality solutions tailored to meet diverse client needs.<br><br>📱 With a solid foundation in Android and iOS development, I bring a unique perspective to React Native projects, leveraging my in-depth understanding of each platform's nuances to create apps that perform optimally across devices. Whether it's optimizing performance, integrating complex features, or ensuring pixel-perfect designs, I thrive on the challenges that come with building cross-platform applications.<br><br>💻 In addition to my expertise in mobile development, I'm well-versed in the intricacies of JavaScript, utilizing its power to create responsive, interactive, and scalable applications. From crafting elegant user interfaces to architecting robust backend systems, I'm committed to leveraging the latest tools and technologies to drive innovation and deliver exceptional results.<br><br>🚀 Beyond coding, I'm passionate about staying abreast of industry trends and best practices, constantly seeking opportunities to expand my skill set and push the boundaries of what's possible in mobile development. I thrive in collaborative environments where creativity and innovation are encouraged, and I'm always eager to share my knowledge and learn from others in the community.<br><br>🌟 If you're looking for a dedicated React Native developer with a proven track record of delivering top-notch solutions, I'd love to connect and explore how I can contribute to your projects. Let's build something amazing together!
+# MapTask
 
+A small Android demo that lets you drop markers on a Google Map and keeps a SQLite-backed list of the places you tapped.
 
-# 💻 Tech Stack:
-![Java](https://img.shields.io/badge/java-%23ED8B00.svg?style=for-the-badge&logo=openjdk&logoColor=white) ![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E) ![Kotlin](https://img.shields.io/badge/kotlin-%237F52FF.svg?style=for-the-badge&logo=kotlin&logoColor=white) ![React Native](https://img.shields.io/badge/react_native-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB) ![Redux](https://img.shields.io/badge/redux-%23593d88.svg?style=for-the-badge&logo=redux&logoColor=white)
-# 📊 GitHub Stats:
-![](https://github-readme-stats.vercel.app/api?username=salil1993&theme=dark&hide_border=false&include_all_commits=false&count_private=false)<br/>
-![](https://github-readme-streak-stats.herokuapp.com/?user=salil1993&theme=dark&hide_border=false)<br/>
-![](https://github-readme-stats.vercel.app/api/top-langs/?username=salil1993&theme=dark&hide_border=false&include_all_commits=false&count_private=false&layout=compact)
+> Demo / learning project (2024). It is not production code.
 
-### ✍️ Random Dev Quote
-![](https://quotes-github-readme.vercel.app/api?type=horizontal&theme=radical)
+## Features
 
----
-[![](https://visitcount.itsvg.in/api?id=salil1993&icon=0&color=0)](https://visitcount.itsvg.in)
+- Google Map with the "My Location" layer and a blue current-location marker (requires location permission).
+- Tap the map to add a marker; the tap is reverse-geocoded (Android `Geocoder`) to city, state and postal code.
+- Each tapped location (latitude, longitude, city, state, pincode) is saved to a local SQLite table.
+- Marker coordinates and zoom level are stored in SharedPreferences and the markers are redrawn on next launch.
+- Long-press the map to clear all markers and the saved SharedPreferences data.
+- A favourites screen (heart icon) lists the saved locations in a RecyclerView.
 
-<!-- Proudly created with GPRM ( https://gprm.itsvg.in ) -->
+## Tech stack
+
+- Language: Java
+- minSdk 18, targetSdk / compileSdk 29, Android Gradle Plugin 3.4.2
+- `com.google.android.gms:play-services-maps:17.0.0`
+- `com.google.android.libraries.places:places:2.3.0` (declared; the Places models are present but the Places API is not otherwise used in the activities)
+- `com.google.api-client:google-api-client-android:1.30.4`
+- `androidx.appcompat:appcompat:1.1.0`, `com.google.android.material:material:1.1.0`, `com.android.support:support-v4:28.0.0`
+- Android SQLite (`SQLiteOpenHelper`) and SharedPreferences for storage
+
+## Build and run
+
+1. Clone the repo and open it in Android Studio (an older Gradle/AGP setup; a matching Android Studio or an upgrade of the Gradle plugin may be needed).
+2. Create a Google Maps API key with the "Maps SDK for Android" enabled (see https://developers.google.com/maps/documentation/android-sdk/get-api-key).
+3. Put the key in `app/src/debug/res/values/google_maps_api.xml` (and `app/src/release/res/values/google_maps_api.xml` for release builds) as the `google_maps_key` string, replacing the value with `YOUR_MAPS_API_KEY`:
+
+   ```xml
+   <string name="google_maps_key" templateMergeStrategy="preserve" translatable="false">YOUR_MAPS_API_KEY</string>
+   ```
+
+   Do not commit your real key. The Android manifest reads `google_maps_key`.
+4. Run the `app` configuration on a device or emulator with Google Play services and grant the location permission.
+
+## Project structure
+
+```
+app/src/main/java/com/example/mapdemo/
+  MapsActivity.java        map, markers, geocoding, location updates
+  FavouriteActivity.java   list of saved locations
+  FavouriteAdapter.java    RecyclerView adapter
+  Model/                   model classes
+  util/SQLHelperClass.java SQLite helper (Location table)
+app/src/debug|release/res/values/google_maps_api.xml   Maps key per build type
+```
+
+## Author
+
+Salil Samdarshy - https://github.com/salil1993
